@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absensi Wajah</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◉</span><div><h1>Absensi Wajah</h1><p>Pengenalan wajah dengan OpenCV</p></div></div>
+  <nav><button class="tab on" data-page="kamera">Kamera</button><button class="tab" data-page="rekap">Rekap</button></nav>
+  <span class="pill" id="pill">Memeriksa model…</span>
+</header>
+<main>
+<section id="kamera" class="page grid">
+  <div class="card">
+    <div class="seg"><button class="on" data-mode="absen">Absen</button><button data-mode="daftar">Daftar Wajah</button></div>
+    <div class="stage" id="stage"><video id="video" playsinline muted></video><canvas id="overlay"></canvas><div class="ph" id="ph">Kamera belum aktif</div></div>
+    <button class="btn" id="btnKamera">Nyalakan Kamera</button>
+  </div>
+  <aside class="card">
+    <div id="pAbsen">
+      <h3>Hadir hari ini</h3><ul class="list" id="hadir"></ul>
+      <label class="lbl">Ketelitian: <b id="batasVal">70</b> <small>(kecil = ketat)</small></label>
+      <input type="range" id="batas" min="40" max="100" value="70">
+    </div>
+    <div id="pDaftar" hidden>
+      <h3>Daftar wajah baru</h3>
+      <input class="inp" id="inputNama" placeholder="Nama lengkap">
+      <button class="btn" id="btnDaftar">Mulai Daftar</button>
+      <div class="prog"><div id="bar"></div></div><small id="progTxt">Belum dimulai</small>
+      <h3>Terdaftar</h3><ul class="list" id="orang"></ul>
+    </div>
+  </aside>
+</section>
+<section id="rekap" class="page" hidden>
+  <div class="stats"><div class="card"><small>Total catatan</small><b id="stTotal">0</b></div><div class="card"><small>Hadir hari ini</small><b id="stHari">0</b></div><div class="card"><small>Orang tercatat</small><b id="stOrang">0</b></div></div>
+  <div class="card"><div class="bar2"><input class="inp" id="cari" placeholder="Cari nama / tanggal…"><a class="btn sm" href="/api/rekap.csv">Unduh CSV</a></div>
+  <div class="scroll"><table><thead><tr><th>Tanggal</th><th>Jam</th><th>Nama</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+</section>
+</main>
+<div id="toasts"></div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
